@@ -43,7 +43,9 @@ export function Collage() {
     const a = document.createElement("a");
     a.href = url;
     a.download = `throwback-${year}-${layout}.png`;
+    document.body.appendChild(a);
     a.click();
+    a.remove();
     setTimeout(() => URL.revokeObjectURL(url), 5000);
   };
 
