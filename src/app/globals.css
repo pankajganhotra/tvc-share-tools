@@ -1,0 +1,40 @@
+:root {
+  --bg: #fbf6ee;
+  --ink: #2a2118;
+  --muted: #6b5d4e;
+  --accent: #c2410c;
+  --line: #e4d8c6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: clamp(1.6rem, 6vw, 2.4rem); line-height: 1.15; margin: 0 0 8px; }
+header p, .hint, footer { color: var(--muted); }
+.tool { margin-top: 24px; }
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; margin: 12px 0; }
+.controls label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 4px; }
+select, .btn {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+.btn { cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; flex-direction: row; font-size: 1rem; }
+.controls label.btn { flex-direction: row; color: #fff; }
+.stage { margin: 12px 0; border: 1px dashed var(--line); border-radius: 12px; background: #fff; display: grid; place-items: center; min-height: 240px; padding: 8px; }
+.stage canvas { width: 100%; height: auto; max-height: 80vh; object-fit: contain; border-radius: 6px; }
+.stage.story canvas { width: auto; max-width: 100%; }
+.hidden { display: none; }
+.empty { color: var(--muted); }
+.error { color: #b91c1c; }
+footer { margin-top: 40px; font-size: 0.85rem; }
+@media (max-width: 380px) { .controls > * { flex: 1 1 100%; } }
