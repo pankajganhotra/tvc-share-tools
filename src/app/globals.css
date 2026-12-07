@@ -38,3 +38,8 @@ select, .btn {
 .error { color: #b91c1c; }
 footer { margin-top: 40px; font-size: 0.85rem; }
 @media (max-width: 380px) { .controls > * { flex: 1 1 100%; } }
+nav { margin-top: 8px; }
+nav a { color: var(--accent); }
+.fields { display: grid; gap: 12px; margin: 12px 0; }
+.fields label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 4px; }
+input, textarea { min-height: 44px; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: inherit; }
