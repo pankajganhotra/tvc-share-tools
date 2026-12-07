@@ -34,7 +34,11 @@ export function Collage() {
   }, []);
 
   const toBlob = () =>
-    new Promise<Blob | null>((res) => canvasRef.current?.toBlob(res, "image/png") ?? res(null));
+    new Promise<Blob | null>((res) => {
+      const c = canvasRef.current;
+      if (c) c.toBlob(res, "image/png");
+      else res(null);
+    });
 
   const download = async () => {
     const blob = await toBlob();
