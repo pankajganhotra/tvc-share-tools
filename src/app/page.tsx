@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Collage } from "@/components/Collage";
 
 export default function Home() {
@@ -6,6 +7,7 @@ export default function Home() {
       <header>
         <h1>Throwback collage maker</h1>
         <p>Pick your photos, choose a year, get a retro collage. Free, no login, no watermark.</p>
+        <nav><Link href="/greeting">Greeting image maker</Link></nav>
       </header>
       <Collage />
       <footer>
