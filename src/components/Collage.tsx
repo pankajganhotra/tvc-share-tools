@@ -2,7 +2,10 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { LAYOUTS, drawCollage, loadPhoto, type Layout } from "@/lib/collage";
+import { MotionConfig, motion } from "motion/react";
 import { YEARS } from "@/lib/filters";
+import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const MAX_PHOTOS = 9;
 
@@ -66,47 +69,57 @@ export function Collage() {
   };
 
   const has = photos.length > 0;
+  const [over, setOver] = useState(false);
+  const [saved, setSaved] = useState(false);
+  const onDownload = async () => { await download(); setSaved(true); setTimeout(() => setSaved(false), 2000); };
 
   return (
-    <section className="tool" aria-label="Throwback collage maker">
-      <div className="controls">
-        <label className="btn primary">
-          {has ? "Change photos" : "Choose photos"}
-          <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} hidden />
-        </label>
-        <label>
-          Year
-          <select value={year} onChange={(e) => setYear(Number(e.target.value))}>
-            {YEARS.map((y) => (
-              <option key={y} value={y}>
-                {y}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label>
-          Layout
-          <select value={layout} onChange={(e) => setLayout(e.target.value as Layout)}>
-            {Object.entries(LAYOUTS).map(([k, v]) => (
-              <option key={k} value={k}>
-                {v.label}
-              </option>
-            ))}
-          </select>
-        </label>
-      </div>
-      <p className="hint">Pick 1 to 9 photos. They stay on your device. Nothing is uploaded.</p>
-      {error && <p role="alert" className="error">{error}</p>}
-      <div className={`stage ${layout}`}>
-        {!has && <p className="empty">Your collage shows up here.</p>}
-        <canvas ref={canvasRef} className={has ? "" : "hidden"} aria-label="Collage preview" />
-      </div>
-      {has && (
-        <div className="controls">
-          <button className="btn primary" onClick={download}>Download PNG</button>
-          <button className="btn" onClick={share}>Share</button>
+    <MotionConfig reducedMotion="user">
+      <section className="tool" aria-label="Throwback collage maker">
+        <div className="side">
+          <label className={`drop${over ? " over" : ""}`}
+            onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
+            onDrop={(e) => { e.preventDefault(); setOver(false); onFiles(e.dataTransfer.files); }}>
+            <strong>{has ? `${photos.length} photo${photos.length > 1 ? "s" : ""} added · change` : "Choose photos"}</strong>
+            <span>or drop them here · 1 to 9 photos</span>
+            <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} hidden />
+          </label>
+          <div className="group">
+            <p id="yr">Year</p>
+            <ToggleGroup type="single" value={String(year)} onValueChange={(v) => v && setYear(Number(v))} aria-labelledby="yr" className="chips">
+              {YEARS.map((y) => (
+                <ToggleGroupItem key={y} value={String(y)} className="chip" aria-label={String(y)}>
+                  {year === y && <motion.span layoutId="yearbg" className="bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                  <span>{y}</span>
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+          <div className="group">
+            <p id="ly">Layout</p>
+            <ToggleGroup type="single" value={layout} onValueChange={(v) => v && setLayout(v as Layout)} aria-labelledby="ly" className="seg">
+              {Object.keys(LAYOUTS).map((k) => (
+                <ToggleGroupItem key={k} value={k} className="segitem">
+                  {layout === k && <motion.span layoutId="layoutbg" className="bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
+                  <span>{k === "grid" ? "Square grid" : "Story 9:16"}</span>
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+          {error && <p role="alert" className="error">{error}</p>}
+          {has ? (
+            <div className="acts">
+              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" className="btn primary" onClick={onDownload}>{saved ? "Saved" : "Download PNG"}</Button></motion.div>
+              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" variant="outline" className="btn" onClick={share}>Share</Button></motion.div>
+            </div>
+          ) : null}
+          <p className="hint">Your photos stay on your device. Nothing is uploaded.</p>
         </div>
-      )}
-    </section>
+        <motion.div className={`stage ${layout}`} key={`${layout}-${year}`} initial={{ opacity: 0.6 }} animate={{ opacity: 1 }} transition={{ duration: 0.2 }}>
+          {!has && <p className="empty">Your collage shows up here. Add a few photos to start.</p>}
+          <canvas ref={canvasRef} className={has ? "" : "hidden"} aria-label="Collage preview" />
+        </motion.div>
+      </section>
+    </MotionConfig>
   );
 }
