@@ -4,6 +4,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { LAYOUTS, drawCollage, loadPhoto, type Layout } from "@/lib/collage";
 import { MotionConfig, motion } from "motion/react";
 import { YEARS } from "@/lib/filters";
+import { Button } from "@/components/ui/button";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 
 const MAX_PHOTOS = 9;
 
@@ -84,31 +86,31 @@ export function Collage() {
           </label>
           <div className="group">
             <p id="yr">Year</p>
-            <div className="chips" role="group" aria-labelledby="yr">
+            <ToggleGroup type="single" value={String(year)} onValueChange={(v) => v && setYear(Number(v))} aria-labelledby="yr" className="chips">
               {YEARS.map((y) => (
-                <button key={y} className="chip" aria-pressed={year === y} onClick={() => setYear(y)}>
+                <ToggleGroupItem key={y} value={String(y)} className="chip" aria-label={String(y)}>
                   {year === y && <motion.span layoutId="yearbg" className="bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
                   <span>{y}</span>
-                </button>
+                </ToggleGroupItem>
               ))}
-            </div>
+            </ToggleGroup>
           </div>
           <div className="group">
             <p id="ly">Layout</p>
-            <div className="seg" role="radiogroup" aria-labelledby="ly">
-              {Object.entries(LAYOUTS).map(([k, v]) => (
-                <button key={k} role="radio" aria-checked={layout === k} onClick={() => setLayout(k as Layout)}>
+            <ToggleGroup type="single" value={layout} onValueChange={(v) => v && setLayout(v as Layout)} aria-labelledby="ly" className="seg">
+              {Object.keys(LAYOUTS).map((k) => (
+                <ToggleGroupItem key={k} value={k} className="segitem">
                   {layout === k && <motion.span layoutId="layoutbg" className="bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
                   <span>{k === "grid" ? "Square grid" : "Story 9:16"}</span>
-                </button>
+                </ToggleGroupItem>
               ))}
-            </div>
+            </ToggleGroup>
           </div>
           {error && <p role="alert" className="error">{error}</p>}
           {has ? (
             <div className="acts">
-              <motion.button whileTap={{ scale: 0.98 }} className="btn primary" onClick={onDownload}>{saved ? "Saved ✓" : "Download PNG"}</motion.button>
-              <motion.button whileTap={{ scale: 0.98 }} className="btn" onClick={share}>Share</motion.button>
+              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" className="btn primary" onClick={onDownload}>{saved ? "Saved" : "Download PNG"}</Button></motion.div>
+              <motion.div whileTap={{ scale: 0.98 }}><Button size="lg" variant="outline" className="btn" onClick={share}>Share</Button></motion.div>
             </div>
           ) : null}
           <p className="hint">Your photos stay on your device. Nothing is uploaded.</p>
