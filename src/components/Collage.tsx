@@ -80,8 +80,8 @@ export function Collage() {
           <label className={`drop${over ? " over" : ""}`}
             onDragOver={(e) => { e.preventDefault(); setOver(true); }} onDragLeave={() => setOver(false)}
             onDrop={(e) => { e.preventDefault(); setOver(false); onFiles(e.dataTransfer.files); }}>
-            <strong>{has ? `${photos.length} photo${photos.length > 1 ? "s" : ""} added · change` : "Choose photos"}</strong>
-            <span>or drop them here · 1 to 9 photos</span>
+            <strong>{has ? `${photos.length} photo${photos.length > 1 ? "s" : ""} added, tap to change` : "Choose photos"}</strong>
+            <span>Or drop 1 to 9 photos here</span>
             <input type="file" accept="image/*" multiple onChange={(e) => onFiles(e.target.files)} hidden />
           </label>
           <div className="group">

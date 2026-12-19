@@ -12,7 +12,7 @@ export default function Home() {
       <footer>
         <p>Your photos never leave your device. Everything runs in your browser.</p>
         <p>
-          <a href="https://www.thevibecoder.co.in">TVC - TheVibeCoder</a>
+          <a href="https://www.thevibecoder.co.in">Made by TheVibeCoder</a>
         </p>
       </footer>
     </main>
